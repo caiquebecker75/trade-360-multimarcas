@@ -18,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const baseUrl = new URL(`${protocol}://${host}`);
-  const title = "Trade /360 — Plataforma Multimarcas de Trade Marketing";
+  const title = "Lab2Win — Plataforma Multimarcas de Trade Marketing";
   const description =
-    "Uma plataforma para conectar estratégia, investimento, execução, resultado e aprendizagem em operações multimarcas de Trade Marketing.";
+    "A plataforma que conecta estratégia, investimento, execução, resultado e aprendizagem em operações multimarcas de Trade Marketing.";
 
   return {
     metadataBase: baseUrl,
@@ -34,13 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
-      images: [{ url: new URL("/og.png", baseUrl).toString(), width: 1536, height: 910 }],
+      images: [{ url: new URL("/og-lab2win.png", baseUrl).toString(), width: 1536, height: 910 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [new URL("/og.png", baseUrl).toString()],
+      images: [new URL("/og-lab2win.png", baseUrl).toString()],
     },
   };
 }

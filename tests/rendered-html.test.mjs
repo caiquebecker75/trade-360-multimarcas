@@ -22,17 +22,20 @@ async function render() {
   );
 }
 
-test("renders the Trade /360 landing page", async () => {
+test("renders the Lab2Win landing page", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /Trade \/360 — Plataforma Multimarcas de Trade Marketing/);
-  assert.match(html, /Da estratégia à loja/);
+  assert.match(html, /Lab2Win — Plataforma Multimarcas de Trade Marketing/);
+  assert.match(html, /Agenda estratégica/);
+  assert.match(html, /09:00/);
+  assert.match(html, /Abertura da empresa Lab2Win/);
+  assert.match(html, /Financeiro e modelo de negócio/);
   assert.match(html, /22 módulos/);
   assert.match(html, /Quatro semanas para reduzir incerteza/);
   assert.match(html, /Escalar não é só suportar mais usuários/);
-  assert.match(html, /og\.png/);
+  assert.match(html, /og-lab2win\.png/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
 });
