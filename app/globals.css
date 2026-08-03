@@ -384,6 +384,148 @@ main {
 .signal-line i:nth-child(4) { height: 27px; background: var(--purple); }
 .signal-line i:nth-child(5) { height: 34px; }
 
+.agenda-board {
+  border: 1px solid var(--line-dark);
+  background: rgba(17, 22, 18, 0.88);
+  box-shadow: 28px 28px 0 rgba(130, 100, 207, 0.14);
+}
+
+.agenda-head {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.agenda-head > div {
+  display: grid;
+  gap: 5px;
+}
+
+.agenda-head span,
+.agenda-time span,
+.agenda-list small {
+  color: rgba(245, 247, 242, 0.44);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.agenda-head strong {
+  color: var(--green);
+  font-size: 17px;
+}
+
+.agenda-head > b {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--black);
+  border-radius: 50%;
+  background: var(--green);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+}
+
+.agenda-list {
+  display: grid;
+}
+
+.agenda-list article {
+  min-height: 57px;
+  display: grid;
+  grid-template-columns: 58px 8px 1fr 22px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--line-dark);
+  transition: background 160ms ease;
+}
+
+.agenda-list article:hover {
+  background: rgba(50, 212, 124, 0.055);
+}
+
+.agenda-list article.break {
+  background: rgba(130, 100, 207, 0.08);
+}
+
+.agenda-time {
+  display: grid;
+  gap: 1px;
+}
+
+.agenda-time strong {
+  color: var(--white);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+}
+
+.agenda-list article > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(50, 212, 124, 0.1);
+}
+
+.agenda-list article:nth-child(even) > i {
+  background: var(--purple);
+  box-shadow: 0 0 0 4px rgba(130, 100, 207, 0.12);
+}
+
+.agenda-list article > div:nth-child(3) {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.agenda-list article > div:nth-child(3) strong {
+  font-size: 12px;
+}
+
+.agenda-list article > div:nth-child(3) span {
+  overflow: hidden;
+  color: rgba(245, 247, 242, 0.46);
+  font-size: 9px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agenda-outcome {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 22px auto 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 18px;
+  color: var(--black);
+  background: var(--green);
+}
+
+.agenda-outcome svg {
+  font-size: 18px;
+}
+
+.agenda-outcome span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.agenda-outcome strong {
+  justify-self: end;
+  font-size: 10px;
+  text-align: right;
+}
+
 .hero-marquee {
   position: absolute;
   z-index: 1;
@@ -1217,6 +1359,157 @@ main {
 .source-5 { left: 0; bottom: 30px; }
 .source-6 { right: 0; bottom: 30px; }
 
+/* Venture and company */
+.theme-venture {
+  color: var(--white);
+  background:
+    radial-gradient(circle at 14% 20%, rgba(50, 212, 124, 0.12), transparent 28%),
+    radial-gradient(circle at 87% 76%, rgba(130, 100, 207, 0.16), transparent 30%),
+    #101411;
+}
+
+.venture {
+  padding: 130px 0;
+}
+
+.venture-heading {
+  display: grid;
+  grid-template-columns: 0.62fr 1.18fr 0.7fr;
+  gap: 50px;
+  align-items: end;
+  margin-bottom: 68px;
+}
+
+.venture-heading .section-number {
+  color: var(--green);
+  align-self: start;
+}
+
+.venture-heading h2 {
+  font-size: clamp(50px, 5.4vw, 82px);
+  line-height: 0.91;
+}
+
+.venture-heading > p {
+  color: rgba(245, 247, 242, 0.6);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.venture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.venture-grid > article {
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(30px, 4vw, 54px);
+  border: 1px solid var(--line-dark);
+}
+
+.finance-panel {
+  color: var(--black);
+  background: var(--green);
+}
+
+.company-panel {
+  background: var(--purple-dark);
+}
+
+.venture-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.venture-panel-head span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.09em;
+}
+
+.venture-panel-head svg {
+  font-size: 34px;
+}
+
+.finance-panel .venture-panel-head svg {
+  color: var(--green-dark);
+}
+
+.company-panel .venture-panel-head svg {
+  color: var(--purple);
+}
+
+.venture-grid h3 {
+  max-width: 500px;
+  margin-top: 55px;
+  font-size: clamp(36px, 3.8vw, 56px);
+  line-height: 0.96;
+}
+
+.venture-grid article > p {
+  max-width: 480px;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.48;
+  opacity: 0.68;
+}
+
+.venture-grid ul {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.venture-grid li {
+  min-height: 66px;
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 18px;
+  align-items: center;
+  border-bottom: 1px solid rgba(10, 13, 11, 0.22);
+}
+
+.company-panel li {
+  border-color: rgba(245, 247, 242, 0.17);
+}
+
+.venture-grid li strong {
+  font-size: 13px;
+}
+
+.venture-grid li span {
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0.62;
+}
+
+.panel-output {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 24px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.venture-note {
+  max-width: 760px;
+  margin: 28px 0 0 auto;
+  padding-left: 18px;
+  color: rgba(245, 247, 242, 0.46);
+  border-left: 2px solid var(--purple);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
 /* Method */
 .method {
   padding: 130px 0;
@@ -1923,6 +2216,7 @@ main {
   .loop-title,
   .product-heading,
   .integration-shell,
+  .venture-heading,
   .method-heading,
   .wave-heading,
   .roadmap-heading,
@@ -1992,6 +2286,10 @@ main {
 
   .integration-map {
     min-height: 650px;
+  }
+
+  .venture-heading {
+    align-items: start;
   }
 
   .method-steps {
@@ -2086,6 +2384,31 @@ main {
     box-shadow: 12px 12px 0 rgba(130, 100, 207, 0.14);
   }
 
+  .agenda-board {
+    box-shadow: 12px 12px 0 rgba(130, 100, 207, 0.14);
+  }
+
+  .agenda-list article {
+    min-height: 72px;
+    grid-template-columns: 54px 8px 1fr 20px;
+    padding-inline: 14px;
+  }
+
+  .agenda-list article > div:nth-child(3) span {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .agenda-outcome {
+    grid-template-columns: 22px 1fr;
+  }
+
+  .agenda-outcome strong {
+    grid-column: 2;
+    justify-self: start;
+    text-align: left;
+  }
+
   .metric-grid article {
     min-height: 130px;
     padding: 18px;
@@ -2101,6 +2424,7 @@ main {
   .ecosystem,
   .product,
   .integrations,
+  .venture,
   .method,
   .wave,
   .roadmap,
@@ -2121,6 +2445,7 @@ main {
   .language-principle h2,
   .product-heading h2,
   .integration-copy h2,
+  .venture-heading h2,
   .method-heading h2,
   .wave-heading h2,
   .roadmap-heading h2,
@@ -2226,6 +2551,30 @@ main {
   .data-hub {
     min-height: 190px;
     grid-row: 1;
+  }
+
+  .venture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .venture-grid > article {
+    min-height: 0;
+    padding: 30px 22px;
+  }
+
+  .venture-grid h3 {
+    margin-top: 38px;
+  }
+
+  .venture-grid li {
+    min-height: 92px;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    align-content: center;
+  }
+
+  .panel-output {
+    margin-top: 34px;
   }
 
   .method-steps article {

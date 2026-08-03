@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,37 +12,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const baseUrl = new URL(`${protocol}://${host}`);
-  const title = "Trade /360 — Plataforma Multimarcas de Trade Marketing";
-  const description =
-    "Uma plataforma para conectar estratégia, investimento, execução, resultado e aprendizagem em operações multimarcas de Trade Marketing.";
+const publicBaseUrl = "https://caiquebecker75.github.io/trade-360-multimarcas";
 
-  return {
-    metadataBase: baseUrl,
-    title,
-    description,
-    icons: {
-      icon: "/favicon.svg",
-      shortcut: "/favicon.svg",
-    },
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: [{ url: new URL("/og.png", baseUrl).toString(), width: 1536, height: 910 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [new URL("/og.png", baseUrl).toString()],
-    },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(`${publicBaseUrl}/`),
+  title: "Lab2Win — Plataforma Multimarcas de Trade Marketing",
+  description:
+    "A plataforma que conecta estratégia, investimento, execução, resultado e aprendizagem em operações multimarcas de Trade Marketing.",
+  icons: {
+    icon: `${publicBaseUrl}/favicon.svg`,
+    shortcut: `${publicBaseUrl}/favicon.svg`,
+  },
+  openGraph: {
+    title: "Lab2Win — Plataforma Multimarcas de Trade Marketing",
+    description:
+      "A plataforma que conecta estratégia, investimento, execução, resultado e aprendizagem em operações multimarcas de Trade Marketing.",
+    type: "website",
+    url: `${publicBaseUrl}/`,
+    images: [{ url: `${publicBaseUrl}/og-lab2win.png`, width: 1536, height: 910 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lab2Win — Plataforma Multimarcas de Trade Marketing",
+    description:
+      "A plataforma que conecta estratégia, investimento, execução, resultado e aprendizagem em operações multimarcas de Trade Marketing.",
+    images: [`${publicBaseUrl}/og-lab2win.png`],
+  },
+};
 
 export default function RootLayout({
   children,

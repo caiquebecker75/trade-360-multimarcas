@@ -148,22 +148,35 @@ const phases = [
   ["Contínuo", "Otimização", "Experimentos, recomendações e aprendizado operacional."],
 ];
 
+const agendaItems = [
+  ["09:00", "09:15", "Abertura e objetivos", "O que precisamos decidir ao final do encontro."],
+  ["09:15", "09:40", "Contexto e desafios", "Onde a operação multimarcas perde velocidade, controle e memória."],
+  ["09:40", "10:25", "Funcionalidades da Lab2Win", "Jornadas, módulos e prioridades do sistema."],
+  ["10:25", "10:35", "Pausa", "Dez minutos para respirar e reorganizar perguntas."],
+  ["10:35", "11:05", "Integrações e dados", "Sistemas, fontes autoritativas, acessos e qualidade."],
+  ["11:05", "11:30", "Financeiro e modelo de negócio", "Investimento, custos, receita, caixa e governança."],
+  ["11:30", "11:50", "Abertura da empresa Lab2Win", "Sócios, estrutura jurídica, marca, propriedade intelectual e próximos atos."],
+  ["11:50", "12:00", "Decisões e próximos passos", "Responsáveis, pendências e plano de continuidade."],
+];
+
 const decisions = [
   "Qual jornada será o piloto?",
   "Quem patrocina e quem decide?",
   "Quais dados e sistemas entram primeiro?",
   "Qual capacidade de equipe está disponível?",
   "O que será construído, comprado ou integrado?",
+  "Qual é o orçamento inicial e o modelo de receita?",
+  "Quem conduzirá a abertura formal da Lab2Win?",
   "O que provará que a primeira onda funcionou?",
 ];
 
 const navItems = [
-  ["Visão", "#visao"],
-  ["Produto", "#produto"],
-  ["Método", "#metodo"],
+  ["Agenda", "#inicio"],
+  ["Desafios", "#visao"],
+  ["Funcionalidades", "#produto"],
+  ["Integrações", "#integracoes"],
+  ["Negócio", "#negocio"],
   ["Roadmap", "#roadmap"],
-  ["Equipe", "#equipe"],
-  ["Escala", "#escala"],
 ];
 
 export default function Home() {
@@ -222,8 +235,8 @@ export default function Home() {
       <div className="reading-progress" style={{ width: `${progress}%` }} />
       <header className="site-header">
         <a className="wordmark" href="#inicio" aria-label="Início">
-          <span>TRADE</span>
-          <b>/360</b>
+          <span>LAB2</span>
+          <b>WIN</b>
         </a>
         <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Navegação principal">
           {navItems.map(([label, href]) => (
@@ -249,40 +262,47 @@ export default function Home() {
       <section className="hero theme-black" id="inicio">
         <div className="hero-grid">
           <div className="hero-copy" data-reveal>
-            <p className="kicker">Plataforma multimarcas de Trade Marketing</p>
+            <p className="kicker">Agenda estratégica · 09:00–12:00</p>
             <h1>
-              Da estratégia à loja.
-              <span> Da ponta a ponta.</span>
+              Lab2Win.
+              <span> Trade conectado de ponta a ponta.</span>
             </h1>
             <p className="hero-lead">
-              Uma operação conectada para planejar, investir, executar, medir e aprender sem perder o
-              contexto de cada marca, canal, cliente e parceiro.
+              Três horas para alinhar o problema, explorar o produto, dimensionar integrações e sair
+              com decisões sobre o negócio e a abertura da empresa.
             </p>
             <div className="hero-actions">
               <a className="button primary" href="#visao">
-                Entender a visão <ArrowDown />
+                Começar pelo contexto <ArrowDown />
               </a>
-              <a className="button ghost" href="#produto">
-                Explorar funcionalidades <ArrowRight />
+              <a className="button ghost" href="#negocio">
+                Financeiro e empresa <ArrowRight />
               </a>
             </div>
           </div>
-          <div className="hero-dashboard" data-reveal>
-            <div className="dashboard-label">
-              <span>Status do ecossistema</span>
-              <b>Visão 360º</b>
+          <div className="agenda-board" data-reveal aria-label="Agenda da reunião das 09:00 às 12:00">
+            <div className="agenda-head">
+              <div>
+                <span>AGENDA DO ENCONTRO</span>
+                <strong>09:00 → 12:00</strong>
+              </div>
+              <b>3H</b>
             </div>
-            <div className="metric-grid">
-              <article><strong>22</strong><span>módulos mapeados</span></article>
-              <article><strong>350</strong><span>requisitos rastreados</span></article>
-              <article><strong>25</strong><span>sprints de referência</span></article>
-              <article><strong>1</strong><span>trilha auditável</span></article>
+            <div className="agenda-list">
+              {agendaItems.map(([start, end, title, copy], index) => (
+                <article key={`${start}-${title}`} className={title === "Pausa" ? "break" : ""}>
+                  <div className="agenda-time"><strong>{start}</strong><span>{end}</span></div>
+                  <i />
+                  <div><strong>{title}</strong><span>{copy}</span></div>
+                  <small>{String(index + 1).padStart(2, "0")}</small>
+                </article>
+              ))}
             </div>
-            <div className="signal-line"><i /><i /><i /><i /><i /></div>
+            <div className="agenda-outcome"><Check /><span>Saída esperada</span><strong>decisões, responsáveis e próxima onda</strong></div>
           </div>
         </div>
         <div className="hero-marquee" aria-hidden="true">
-          <span>PLANO</span><b>→</b><span>VERBA</span><b>→</b><span>EXECUÇÃO</span><b>→</b>
+          <span>DESAFIOS</span><b>→</b><span>PRODUTO</span><b>→</b><span>INTEGRAÇÕES</span><b>→</b>
           <span>RESULTADO</span><b>→</b><span>APRENDIZAGEM</span>
         </div>
       </section>
@@ -482,7 +502,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="integrations theme-blueprint">
+      <section className="integrations theme-blueprint" id="integracoes">
         <div className="section-shell integration-shell">
           <div className="integration-copy" data-reveal>
             <span className="section-number">07 / DADOS E INTEGRAÇÕES</span>
@@ -502,10 +522,61 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="venture theme-venture" id="negocio">
+        <div className="section-shell">
+          <div className="venture-heading" data-reveal>
+            <span className="section-number">08 / NEGÓCIO & EMPRESA</span>
+            <h2>O produto precisa nascer junto com um negócio financeiramente sustentável.</h2>
+            <p>
+              A conversa separa duas decisões que se influenciam: como financiar e monetizar a
+              plataforma — e como formalizar a empresa Lab2Win para operar com segurança.
+            </p>
+          </div>
+          <div className="venture-grid">
+            <article className="finance-panel" data-reveal>
+              <div className="venture-panel-head">
+                <span>11:05 → 11:30</span>
+                <CircleDollarSign />
+              </div>
+              <h3>Financeiro e modelo de negócio</h3>
+              <p>Transformar ambição em uma tese econômica que possa ser acompanhada.</p>
+              <ul>
+                <li><strong>Investimento inicial</strong><span>Produto, tecnologia, jurídico, vendas e operação.</span></li>
+                <li><strong>Estrutura de custos</strong><span>Equipe, infraestrutura, integrações, suporte e aquisição.</span></li>
+                <li><strong>Receita e preço</strong><span>Assinatura, implantação, módulos, uso e serviços.</span></li>
+                <li><strong>Caixa e runway</strong><span>Marcos de financiamento, cenários e limites de risco.</span></li>
+                <li><strong>Governança financeira</strong><span>Orçamento, alçadas, prestação de contas e indicadores.</span></li>
+              </ul>
+              <div className="panel-output"><Check /> Saída: envelope, premissas e responsáveis</div>
+            </article>
+            <article className="company-panel" data-reveal>
+              <div className="venture-panel-head">
+                <span>11:30 → 11:50</span>
+                <Building2 />
+              </div>
+              <h3>Abertura da empresa Lab2Win</h3>
+              <p>Organizar as decisões societárias e operacionais antes da formalização.</p>
+              <ul>
+                <li><strong>Sócios e participação</strong><span>Papéis, dedicação, vesting, decisões e saída.</span></li>
+                <li><strong>Estrutura jurídica</strong><span>Tipo societário, CNAEs, regime tributário e endereço.</span></li>
+                <li><strong>Marca e propriedade intelectual</strong><span>Nome Lab2Win, código, dados, contratos e cessões.</span></li>
+                <li><strong>Operação formal</strong><span>Contabilidade, conta bancária, emissão e assinaturas.</span></li>
+                <li><strong>Risco e conformidade</strong><span>LGPD, termos, segurança, responsabilidades e seguros.</span></li>
+              </ul>
+              <div className="panel-output"><Check /> Saída: checklist de abertura e próximos atos</div>
+            </article>
+          </div>
+          <p className="venture-note" data-reveal>
+            Este bloco organiza a discussão executiva. A formalização jurídica, tributária e contábil
+            deverá ser validada com profissionais habilitados.
+          </p>
+        </div>
+      </section>
+
       <section className="method theme-paper" id="metodo">
         <div className="section-shell">
           <div className="method-heading" data-reveal>
-            <span className="section-number">08 / METODOLOGIA</span>
+            <span className="section-number">09 / METODOLOGIA</span>
             <h2>Construir uma jornada real.<br />Provar o valor.<br /><em>Só então ampliar.</em></h2>
           </div>
           <div className="method-steps">
@@ -530,7 +601,7 @@ export default function Home() {
       <section className="wave theme-acid">
         <div className="section-shell">
           <div className="wave-heading" data-reveal>
-            <span className="section-number">09 / PRIMEIRA ONDA</span>
+            <span className="section-number">10 / PRIMEIRA ONDA</span>
             <h2>Quatro semanas para reduzir incerteza — não para fingir que o produto inteiro está pronto.</h2>
           </div>
           <div className="week-grid">
@@ -559,7 +630,7 @@ export default function Home() {
       <section className="roadmap theme-black" id="roadmap">
         <div className="section-shell">
           <div className="roadmap-heading" data-reveal>
-            <span className="section-number">10 / ROADMAP</span>
+            <span className="section-number">11 / ROADMAP</span>
             <h2>Cada fase fecha um problema maior sem antecipar complexidade.</h2>
           </div>
           <div className="roadmap-track">
@@ -585,7 +656,7 @@ export default function Home() {
         </div>
         <div className="team-model">
           <div className="team-title" data-reveal>
-            <span className="section-number">11 / EQUIPE</span>
+            <span className="section-number">12 / EQUIPE</span>
             <h2>Três squads de produto. Capacidades transversais compartilhadas.</h2>
           </div>
           {[
@@ -608,7 +679,7 @@ export default function Home() {
       <section className="scale theme-purple" id="escala">
         <div className="section-shell">
           <div className="scale-heading" data-reveal>
-            <span className="section-number">12 / ESCALABILIDADE</span>
+            <span className="section-number">13 / ESCALABILIDADE</span>
             <h2>Escalar não é só suportar mais usuários.</h2>
             <p>É crescer em diferentes dimensões sem redesenhar a plataforma a cada novo cliente.</p>
           </div>
@@ -637,7 +708,7 @@ export default function Home() {
       <section className="success theme-score">
         <div className="section-shell">
           <div className="success-intro" data-reveal>
-            <span className="section-number">13 / SUCESSO</span>
+            <span className="section-number">14 / SUCESSO</span>
             <h2>Login não é adoção.<br />Funcionalidade não é benefício realizado.</h2>
           </div>
           <div className="score-grid">
@@ -662,7 +733,7 @@ export default function Home() {
       <section className="decisions theme-black" id="decisoes">
         <div className="section-shell decision-grid">
           <div className="decision-copy" data-reveal>
-            <span className="section-number">14 / PRÓXIMO PASSO</span>
+            <span className="section-number">15 / PRÓXIMO PASSO</span>
             <h2>Começar pequeno não significa pensar pequeno.</h2>
             <p>
               A primeira onda existe para transformar uma ambição grande em uma decisão segura, com
@@ -692,7 +763,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <div className="wordmark"><span>TRADE</span><b>/360</b></div>
+        <div className="wordmark"><span>LAB2</span><b>WIN</b></div>
         <p>Plataforma multimarcas de Trade Marketing</p>
         <a href="#inicio">Voltar ao topo <ArrowDown /></a>
       </footer>
